@@ -174,17 +174,6 @@ video:fullscreen { border-radius: 0; }
   margin-top: 5px;
   font-size: .875rem;
 }
-#edit-note {
-  position: absolute;
-  right: 0;
-  top: 0;
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--muted);
-  font-size: .8125rem;
-  text-wrap: balance;
-}
 summary { gap: 7px; width: fit-content; min-height: 44px; list-style: none; color: var(--blue); font-weight: 610; }
 summary::-webkit-details-marker { display: none; }
 summary svg { width: 17px; height: 17px; }
@@ -196,13 +185,14 @@ details[open] .chevron { transform: rotate(180deg); }
 .dialogue .scene { color: var(--muted); border-left: 2px solid var(--line); padding-left: 12px; }
 .full-call { scroll-margin-bottom: 16px; }
 .full-call summary:focus-visible { outline-offset: 0; }
+#full-call-label span { white-space: nowrap; }
 .recording audio { display: block; width: 100%; margin-top: 12px; }
 
 /* Keep both controls in one row when space allows, with full-width panels below. */
-@container (min-width: 48em) {
+@container (min-width: 37.5em) {
   .transcript summary { position: absolute; top: 0; left: 0; }
   .full-call { grid-row: 1; }
-  .full-call summary { margin-left: 10.25em; }
+  .full-call summary { margin-left: 13em; }
   .transcript[open] + .full-call[open] { margin-bottom: 12px; }
 }
 
@@ -369,7 +359,6 @@ dialog::backdrop { background: rgb(3 17 31 / 58%); }
   .player { margin-top: 12px; border-radius: 12px; }
   .play svg { left: -3%; box-shadow: 0 0 0 4px rgb(255 255 255 / 15%); }
   .video-notes { margin-top: 2px; }
-  #edit-note { max-width: calc(100% - 134px); text-align: right; font-size: .75rem; line-height: 1.35; }
   .dialogue { padding: 16px; }
   .recording { padding: 14px; font-size: .875rem; line-height: 1.5; text-wrap: pretty; }
   .call { padding: 18px; border-radius: 14px; gap: 12px; }
@@ -394,7 +383,7 @@ dialog::backdrop { background: rgb(3 17 31 / 58%); }
 @media (max-width: 400px) {
   .intro { padding: 14px 0; }
   .player { margin-top: 8px; }
-  .video-notes summary, #edit-note { min-height: 40px; }
+  .video-notes summary { min-height: 40px; }
 }
 @media (max-width: 380px) {
   .intro { padding: 12px 0; }
