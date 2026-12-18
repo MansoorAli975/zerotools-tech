@@ -49,6 +49,22 @@
     showFallback();
   }
 
+  const fullCall = document.querySelector('.full-call');
+  const audio = fullCall.querySelector('audio');
+  audio.addEventListener('play', () => {
+    if (!video.paused) video.pause();
+  });
+  video.addEventListener('play', () => {
+    if (!audio.paused) audio.pause();
+  });
+  fullCall.addEventListener('toggle', () => {
+    if (fullCall.open) {
+      fullCall.scrollIntoView({ block: 'nearest' });
+    } else if (!audio.paused) {
+      audio.pause();
+    }
+  });
+
   const email = document.getElementById('email').textContent;
   const subject = encodeURIComponent('Voice AI Receptionist Enquiry — Zero Tools');
   const body = encodeURIComponent('Hi Zero Tools, I’m interested in a Voice AI Receptionist for my business. Could we discuss how it would handle our customer enquiries and appointment bookings?');

@@ -166,7 +166,14 @@ video:fullscreen { border-radius: 0; }
 .play:hover svg { fill: var(--primary); box-shadow: 0 0 0 8px rgb(255 255 255 / 20%); }
 .fallback { margin-top: 12px; font-size: .9375rem; }
 .fallback a { text-decoration: underline; color: var(--blue); }
-.video-notes { position: relative; margin-top: 5px; font-size: .875rem; }
+.video-notes {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 5px;
+  font-size: .875rem;
+}
 #edit-note {
   position: absolute;
   right: 0;
@@ -183,10 +190,21 @@ summary::-webkit-details-marker { display: none; }
 summary svg { width: 17px; height: 17px; }
 summary:hover span, nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
 details[open] .chevron { transform: rotate(180deg); }
-.dialogue { padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: .9375rem; }
+.dialogue, .recording { padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: .9375rem; }
 .dialogue p { margin-top: 13px; }
 .dialogue strong { display: inline-block; min-width: 3.8rem; }
 .dialogue .scene { color: var(--muted); border-left: 2px solid var(--line); padding-left: 12px; }
+.full-call { scroll-margin-bottom: 16px; }
+.full-call summary:focus-visible { outline-offset: 0; }
+.recording audio { display: block; width: 100%; margin-top: 12px; }
+
+/* Keep both controls in one row when space allows, with full-width panels below. */
+@container (min-width: 48em) {
+  .transcript summary { position: absolute; top: 0; left: 0; }
+  .full-call { grid-row: 1; }
+  .full-call summary { margin-left: 10.25em; }
+  .transcript[open] + .full-call[open] { margin-bottom: 12px; }
+}
 
 .call {
   display: grid;
@@ -353,6 +371,7 @@ dialog::backdrop { background: rgb(3 17 31 / 58%); }
   .video-notes { margin-top: 2px; }
   #edit-note { max-width: calc(100% - 134px); text-align: right; font-size: .75rem; line-height: 1.35; }
   .dialogue { padding: 16px; }
+  .recording { padding: 14px; font-size: .875rem; line-height: 1.5; text-wrap: pretty; }
   .call { padding: 18px; border-radius: 14px; gap: 12px; }
   .call h2 { gap: 8px; }
   .call h2 svg { width: 22px; height: 22px; }
@@ -371,7 +390,16 @@ dialog::backdrop { background: rgb(3 17 31 / 58%); }
   nav { gap: 16px; font-size: .8125rem; }
   .contact-panel { padding: 32px 16px 20px; }
 }
+/* Leave room for both controls and the Call Alex button on small phones. */
+@media (max-width: 400px) {
+  .intro { padding: 14px 0; }
+  .player { margin-top: 8px; }
+  .video-notes summary, #edit-note { min-height: 40px; }
+}
 @media (max-width: 380px) {
+  .intro { padding: 12px 0; }
+  .intro > p:first-of-type, .setting { margin-top: 6px; }
+  .watch .lead { margin-top: 4px; }
   h2 { font-size: 1.16rem; }
   .call { padding: 15px; }
   .call .lead { margin-top: 4px; }
